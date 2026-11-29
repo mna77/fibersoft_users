@@ -1,0 +1,749 @@
+{
+ "doctype": "DocType",
+ "name": "Fibersoft Users Settings",
+ "module": "Fibersoft Users",
+ "custom": 0,
+ "engine": "InnoDB",
+ "owner": "Administrator",
+ "creation": "2026-11-29 12:00:00.000000",
+ "modified": "2026-11-29 16:00:00.000000",
+ "modified_by": "Administrator",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "actions": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "print": 1,
+   "export": 0,
+   "report": 0,
+   "share": 0
+  }
+ ],
+ "field_order": [
+  "tab_active_users",
+  "section_general",
+  "enable_active_users",
+  "navbar_icon_mode",
+  "hide_until",
+  "column_break_general",
+  "live_status_html",
+  "section_visibility",
+  "visibility",
+  "allowed_roles",
+  "allowed_users",
+  "column_break_visibility",
+  "manager_roles",
+  "section_listing",
+  "hide_administrator",
+  "show_self",
+  "excluded_users",
+  "column_break_listing",
+  "detail_level",
+  "section_timing",
+  "heartbeat_interval",
+  "idle_after_minutes",
+  "pause_after_minutes",
+  "column_break_timing",
+  "offline_after_seconds",
+  "panel_refresh_seconds",
+  "smart_throttle",
+  "section_appearance",
+  "navbar_icon",
+  "icon_tooltip",
+  "icon_position",
+  "column_break_appearance",
+  "show_count_badge",
+  "badge_counts",
+  "pulse_animation",
+  "keyboard_shortcut",
+  "section_actions",
+  "allow_messaging",
+  "allow_force_logout",
+  "column_break_actions",
+  "notify_login_logout",
+  "section_log",
+  "keep_session_log",
+  "column_break_log",
+  "log_retention_days",
+  "tab_login_page",
+  "section_theme",
+  "enable_login_theme",
+  "theme_mode",
+  "active_theme",
+  "day_theme",
+  "night_theme",
+  "day_starts_at",
+  "night_starts_at",
+  "section_gallery",
+  "theme_gallery",
+  "section_schedule",
+  "theme_schedule",
+  "section_branding",
+  "brand_title",
+  "tagline",
+  "login_logo",
+  "column_break_branding",
+  "welcome_heading",
+  "welcome_subtext",
+  "feature_points",
+  "footer_text",
+  "section_widgets",
+  "show_greeting",
+  "show_clock",
+  "show_caps_lock_warning",
+  "column_break_widgets",
+  "show_password_toggle",
+  "remember_last_email",
+  "show_connection_status",
+  "hide_website_navbar",
+  "section_floating",
+  "use_builtin_illustrations",
+  "floating_mix",
+  "floating_count",
+  "column_break_floating",
+  "floating_motion",
+  "floating_parallax",
+  "floating_on_all_themes",
+  "floating_images",
+  "section_notice",
+  "notice_enabled",
+  "notice_style",
+  "column_break_notice",
+  "notice_text",
+  "notice_until",
+  "section_overrides",
+  "primary_color",
+  "accent_color",
+  "background_image",
+  "column_break_overrides",
+  "card_position",
+  "enable_animations",
+  "custom_css"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_active_users",
+   "fieldtype": "Tab Break",
+   "label": "Active Users"
+  },
+  {
+   "fieldname": "section_general",
+   "fieldtype": "Section Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "enable_active_users",
+   "fieldtype": "Check",
+   "label": "Enable Active Users",
+   "default": "1",
+   "description": "Master switch. When off, nothing is tracked and the icon is removed for everyone."
+  },
+  {
+   "fieldname": "navbar_icon_mode",
+   "fieldtype": "Select",
+   "label": "Navbar Icon",
+   "options": "Show\nHide\nHide Until",
+   "default": "Show",
+   "depends_on": "enable_active_users",
+   "description": "<b>Show</b>: visible to permitted users. <b>Hide</b>: tracking continues, icon hidden. <b>Hide Until</b>: hidden temporarily and comes back on its own at the chosen time."
+  },
+  {
+   "fieldname": "hide_until",
+   "fieldtype": "Datetime",
+   "label": "Show Icon Again On",
+   "depends_on": "eval:doc.navbar_icon_mode=='Hide Until'",
+   "mandatory_depends_on": "eval:doc.navbar_icon_mode=='Hide Until'"
+  },
+  {
+   "fieldname": "column_break_general",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "live_status_html",
+   "fieldtype": "HTML",
+   "label": "Live Status"
+  },
+  {
+   "fieldname": "section_visibility",
+   "fieldtype": "Section Break",
+   "label": "Who Can See the Icon",
+   "depends_on": "enable_active_users"
+  },
+  {
+   "fieldname": "visibility",
+   "fieldtype": "Select",
+   "label": "Show Icon To",
+   "options": "All Desk Users\nSystem Managers Only\nSelected Roles\nSelected Users\nSelected Roles or Users",
+   "default": "All Desk Users",
+   "description": "Manager Roles (right) can always see the icon."
+  },
+  {
+   "fieldname": "allowed_roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Allowed Roles",
+   "options": "Fibersoft Users Role",
+   "depends_on": "eval:['Selected Roles','Selected Roles or Users'].includes(doc.visibility)"
+  },
+  {
+   "fieldname": "allowed_users",
+   "fieldtype": "Table MultiSelect",
+   "label": "Allowed Users",
+   "options": "Fibersoft Users Member",
+   "depends_on": "eval:['Selected Users','Selected Roles or Users'].includes(doc.visibility)"
+  },
+  {
+   "fieldname": "column_break_visibility",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "manager_roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Manager Roles",
+   "options": "Fibersoft Users Role",
+   "description": "Managers always see full details (device, browser, IP), can send pop-up messages and force logout. Defaults to System Manager when empty."
+  },
+  {
+   "fieldname": "section_listing",
+   "fieldtype": "Section Break",
+   "label": "Who Appears in the List",
+   "depends_on": "enable_active_users"
+  },
+  {
+   "fieldname": "hide_administrator",
+   "fieldtype": "Check",
+   "label": "Hide Administrator",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_self",
+   "fieldtype": "Check",
+   "label": "Show the Viewer Themself in the List",
+   "default": "1"
+  },
+  {
+   "fieldname": "excluded_users",
+   "fieldtype": "Table MultiSelect",
+   "label": "Never Show These Users",
+   "options": "Fibersoft Users Member",
+   "description": "Useful for integration / API users or support accounts."
+  },
+  {
+   "fieldname": "column_break_listing",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "detail_level",
+   "fieldtype": "Select",
+   "label": "Detail Level for Non-Managers",
+   "options": "Basic\nStandard\nFull",
+   "default": "Standard",
+   "description": "<b>Basic</b>: name and status. <b>Standard</b>: + current page and time online. <b>Full</b>: + device, browser, IP and sessions."
+  },
+  {
+   "fieldname": "section_timing",
+   "fieldtype": "Section Break",
+   "label": "Timing & Status Intelligence",
+   "depends_on": "enable_active_users",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "heartbeat_interval",
+   "fieldtype": "Int",
+   "label": "Heartbeat Every (Seconds)",
+   "default": "30",
+   "description": "How often each open tab reports in. 10\u2013300. Lower = more live, more requests."
+  },
+  {
+   "fieldname": "idle_after_minutes",
+   "fieldtype": "Int",
+   "label": "Mark Idle After (Minutes)",
+   "default": "5",
+   "description": "No mouse / keyboard activity for this long shows the user as Idle."
+  },
+  {
+   "fieldname": "pause_after_minutes",
+   "fieldtype": "Int",
+   "label": "Stop Tracking After Inactivity (Minutes)",
+   "default": "60",
+   "description": "After this much inactivity the tab stops reporting, the user drops off the list and your normal session-expiry rules can log them out. 0 = never stop."
+  },
+  {
+   "fieldname": "column_break_timing",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "offline_after_seconds",
+   "fieldtype": "Int",
+   "label": "Remove From List After (Seconds)",
+   "default": "150",
+   "description": "A tab that has not reported for this long (closed, sleeping, offline) is removed. Auto-raised to at least 2.5 \u00d7 heartbeat + 15."
+  },
+  {
+   "fieldname": "panel_refresh_seconds",
+   "fieldtype": "Int",
+   "label": "Panel Refresh (Seconds)",
+   "default": "15",
+   "description": "While the panel or full view is open it refreshes this often."
+  },
+  {
+   "fieldname": "smart_throttle",
+   "fieldtype": "Check",
+   "label": "Smart Throttle",
+   "default": "1",
+   "description": "Halves heartbeat frequency for hidden or idle tabs to save server load."
+  },
+  {
+   "fieldname": "section_appearance",
+   "fieldtype": "Section Break",
+   "label": "Navbar Icon Appearance",
+   "depends_on": "enable_active_users",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "navbar_icon",
+   "fieldtype": "Attach Image",
+   "label": "Custom Icon",
+   "description": "Optional. Upload your Fibersoft ERP logo (square, SVG/PNG). Default is the built-in Fibersoft icon."
+  },
+  {
+   "fieldname": "icon_tooltip",
+   "fieldtype": "Data",
+   "label": "Tooltip",
+   "default": "Active Users"
+  },
+  {
+   "fieldname": "icon_position",
+   "fieldtype": "Select",
+   "label": "Position",
+   "options": "Before Notifications\nAfter Notifications\nFirst in Navbar",
+   "default": "Before Notifications"
+  },
+  {
+   "fieldname": "column_break_appearance",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "show_count_badge",
+   "fieldtype": "Check",
+   "label": "Show Count Badge",
+   "default": "1"
+  },
+  {
+   "fieldname": "badge_counts",
+   "fieldtype": "Select",
+   "label": "Badge Counts",
+   "options": "All Online\nActive Only",
+   "default": "All Online",
+   "depends_on": "show_count_badge"
+  },
+  {
+   "fieldname": "pulse_animation",
+   "fieldtype": "Check",
+   "label": "Live Pulse Dot",
+   "default": "1"
+  },
+  {
+   "fieldname": "keyboard_shortcut",
+   "fieldtype": "Check",
+   "label": "Keyboard Shortcut Ctrl + Shift + U",
+   "default": "1"
+  },
+  {
+   "fieldname": "section_actions",
+   "fieldtype": "Section Break",
+   "label": "Actions & Notifications",
+   "depends_on": "enable_active_users",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "allow_messaging",
+   "fieldtype": "Check",
+   "label": "Managers Can Send Pop-up Messages",
+   "default": "1"
+  },
+  {
+   "fieldname": "allow_force_logout",
+   "fieldtype": "Check",
+   "label": "Managers Can Force Logout",
+   "default": "1"
+  },
+  {
+   "fieldname": "column_break_actions",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notify_login_logout",
+   "fieldtype": "Check",
+   "label": "Notify Managers on Login / Logout",
+   "default": "0",
+   "description": "Shows a small toast to managers when someone logs in or out."
+  },
+  {
+   "fieldname": "section_log",
+   "fieldtype": "Section Break",
+   "label": "Session Log & History",
+   "depends_on": "enable_active_users",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "keep_session_log",
+   "fieldtype": "Check",
+   "label": "Keep Session Log",
+   "default": "1",
+   "description": "Records every login / logout with duration, device and IP in Active User Log."
+  },
+  {
+   "fieldname": "column_break_log",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "log_retention_days",
+   "fieldtype": "Int",
+   "label": "Keep Log For (Days)",
+   "default": "90",
+   "depends_on": "keep_session_log"
+  },
+  {
+   "fieldname": "tab_login_page",
+   "fieldtype": "Tab Break",
+   "label": "Login Page"
+  },
+  {
+   "fieldname": "section_theme",
+   "fieldtype": "Section Break",
+   "label": "Theme"
+  },
+  {
+   "fieldname": "enable_login_theme",
+   "fieldtype": "Check",
+   "label": "Apply Theme on Login Page",
+   "default": "0",
+   "description": "Off = the standard login page is shown. Changes apply immediately on save."
+  },
+  {
+   "fieldname": "theme_mode",
+   "fieldtype": "Select",
+   "label": "Theme Mode",
+   "options": "Fixed\nDay & Night\nDaily Rotation\nRandom on Every Visit",
+   "default": "Fixed",
+   "description": "<b>Fixed</b>: always the Active Theme. <b>Day & Night</b>: switches by time. <b>Daily Rotation</b>: a new theme each day. <b>Random</b>: a different theme each visit. Rotation / Random use themes ticked 'Include in Rotation'. Scheduled occasions below always win."
+  },
+  {
+   "fieldname": "active_theme",
+   "fieldtype": "Link",
+   "label": "Active Theme",
+   "options": "Fibersoft Login Theme"
+  },
+  {
+   "fieldname": "day_theme",
+   "fieldtype": "Link",
+   "label": "Day Theme",
+   "options": "Fibersoft Login Theme",
+   "depends_on": "eval:doc.theme_mode=='Day & Night'"
+  },
+  {
+   "fieldname": "night_theme",
+   "fieldtype": "Link",
+   "label": "Night Theme",
+   "options": "Fibersoft Login Theme",
+   "depends_on": "eval:doc.theme_mode=='Day & Night'"
+  },
+  {
+   "fieldname": "day_starts_at",
+   "fieldtype": "Time",
+   "label": "Day Starts At",
+   "default": "07:00:00",
+   "depends_on": "eval:doc.theme_mode=='Day & Night'"
+  },
+  {
+   "fieldname": "night_starts_at",
+   "fieldtype": "Time",
+   "label": "Night Starts At",
+   "default": "19:00:00",
+   "depends_on": "eval:doc.theme_mode=='Day & Night'"
+  },
+  {
+   "fieldname": "section_gallery",
+   "fieldtype": "Section Break",
+   "label": "Theme Gallery"
+  },
+  {
+   "fieldname": "theme_gallery",
+   "fieldtype": "HTML",
+   "label": "Theme Gallery"
+  },
+  {
+   "fieldname": "section_schedule",
+   "fieldtype": "Section Break",
+   "label": "Occasion Schedule",
+   "collapsible": 1,
+   "description": "Show a specific theme between two dates (e.g. Independence Day). Overrides the theme mode."
+  },
+  {
+   "fieldname": "theme_schedule",
+   "fieldtype": "Table",
+   "label": "Schedule",
+   "options": "Fibersoft Login Theme Schedule"
+  },
+  {
+   "fieldname": "section_branding",
+   "fieldtype": "Section Break",
+   "label": "Branding & Text"
+  },
+  {
+   "fieldname": "brand_title",
+   "fieldtype": "Data",
+   "label": "Brand Name",
+   "default": "Fibersoft ERP"
+  },
+  {
+   "fieldname": "tagline",
+   "fieldtype": "Data",
+   "label": "Tagline",
+   "default": "Smart ERP for smart businesses"
+  },
+  {
+   "fieldname": "login_logo",
+   "fieldtype": "Attach Image",
+   "label": "Login Logo",
+   "description": "Shown on the login card and brand panel. Defaults to the Fibersoft icon."
+  },
+  {
+   "fieldname": "column_break_branding",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "welcome_heading",
+   "fieldtype": "Data",
+   "label": "Welcome Heading",
+   "default": "Welcome back"
+  },
+  {
+   "fieldname": "welcome_subtext",
+   "fieldtype": "Data",
+   "label": "Welcome Sub-text",
+   "default": "Sign in to continue to your workspace"
+  },
+  {
+   "fieldname": "feature_points",
+   "fieldtype": "Small Text",
+   "label": "Highlights (One per Line)",
+   "default": "Real-time inventory & production\nFBR-ready invoicing\nFinance, HR & payroll in one place\nSecure, cloud-based access",
+   "description": "Shown on split-layout themes."
+  },
+  {
+   "fieldname": "footer_text",
+   "fieldtype": "Data",
+   "label": "Footer Text",
+   "default": "\u00a9 {year} Fibersoft ERP. All rights reserved.",
+   "description": "{year} is replaced with the current year."
+  },
+  {
+   "fieldname": "section_widgets",
+   "fieldtype": "Section Break",
+   "label": "Smart Login Helpers",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "show_greeting",
+   "fieldtype": "Check",
+   "label": "Time-based Greeting",
+   "default": "1",
+   "description": "Good morning / afternoon / evening."
+  },
+  {
+   "fieldname": "show_clock",
+   "fieldtype": "Check",
+   "label": "Live Clock & Date",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_caps_lock_warning",
+   "fieldtype": "Check",
+   "label": "Caps Lock Warning",
+   "default": "1"
+  },
+  {
+   "fieldname": "column_break_widgets",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "show_password_toggle",
+   "fieldtype": "Check",
+   "label": "Show / Hide Password Button",
+   "default": "1"
+  },
+  {
+   "fieldname": "remember_last_email",
+   "fieldtype": "Check",
+   "label": "Remember Last Email on This Device",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_connection_status",
+   "fieldtype": "Check",
+   "label": "Offline Warning & Secure Connection Badge",
+   "default": "1"
+  },
+  {
+   "fieldname": "hide_website_navbar",
+   "fieldtype": "Check",
+   "label": "Hide Website Navbar & Footer on Login",
+   "default": "1"
+  },
+  {
+   "fieldname": "section_floating",
+   "fieldtype": "Section Break",
+   "label": "Floating Images",
+   "collapsible": 1,
+   "description": "Pictures that float on themes such as Floating Showcase, Floating Islands, Polaroid Wall, Bento and Photo Split."
+  },
+  {
+   "fieldname": "use_builtin_illustrations",
+   "fieldtype": "Check",
+   "label": "Use Built-in Illustrations",
+   "default": "1",
+   "description": "Dashboard, invoice, stock, production and team cards. Used when no images are uploaded below, or mixed in."
+  },
+  {
+   "fieldname": "floating_mix",
+   "fieldtype": "Select",
+   "label": "When Both Exist",
+   "options": "My Images First\nMy Images Only\nMix Both",
+   "default": "My Images First"
+  },
+  {
+   "fieldname": "floating_count",
+   "fieldtype": "Int",
+   "label": "Maximum Floating Images",
+   "default": "6",
+   "description": "1 to 10"
+  },
+  {
+   "fieldname": "column_break_floating",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "floating_motion",
+   "fieldtype": "Select",
+   "label": "Motion",
+   "options": "Gentle Float\nDrift\nOrbit\nStatic",
+   "default": "Gentle Float"
+  },
+  {
+   "fieldname": "floating_parallax",
+   "fieldtype": "Check",
+   "label": "Follow Mouse (Parallax)",
+   "default": "1"
+  },
+  {
+   "fieldname": "floating_on_all_themes",
+   "fieldtype": "Check",
+   "label": "Show Floating Images on Every Theme",
+   "default": "0",
+   "description": "Off = only themes designed for floating images show them."
+  },
+  {
+   "fieldname": "floating_images",
+   "fieldtype": "Table",
+   "label": "My Floating Images",
+   "options": "Login Floating Image"
+  },
+  {
+   "fieldname": "section_notice",
+   "fieldtype": "Section Break",
+   "label": "Notice Banner",
+   "collapsible": 1,
+   "description": "Show a message on the login card, e.g. planned maintenance."
+  },
+  {
+   "fieldname": "notice_enabled",
+   "fieldtype": "Check",
+   "label": "Show Notice",
+   "default": "0"
+  },
+  {
+   "fieldname": "notice_style",
+   "fieldtype": "Select",
+   "label": "Style",
+   "options": "Info\nSuccess\nWarning\nDanger",
+   "default": "Info",
+   "depends_on": "notice_enabled"
+  },
+  {
+   "fieldname": "column_break_notice",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notice_text",
+   "fieldtype": "Small Text",
+   "label": "Notice Text",
+   "depends_on": "notice_enabled"
+  },
+  {
+   "fieldname": "notice_until",
+   "fieldtype": "Datetime",
+   "label": "Hide Notice After",
+   "depends_on": "notice_enabled",
+   "description": "Optional. The notice disappears automatically after this time."
+  },
+  {
+   "fieldname": "section_overrides",
+   "fieldtype": "Section Break",
+   "label": "Overrides & Advanced",
+   "collapsible": 1,
+   "description": "These override the colours of whichever theme is shown."
+  },
+  {
+   "fieldname": "primary_color",
+   "fieldtype": "Color",
+   "label": "Primary Colour Override"
+  },
+  {
+   "fieldname": "accent_color",
+   "fieldtype": "Color",
+   "label": "Accent Colour Override"
+  },
+  {
+   "fieldname": "background_image",
+   "fieldtype": "Attach Image",
+   "label": "Background Image Override"
+  },
+  {
+   "fieldname": "column_break_overrides",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "card_position",
+   "fieldtype": "Select",
+   "label": "Card Position (Centered Themes)",
+   "options": "Theme Default\nLeft\nCenter\nRight",
+   "default": "Theme Default"
+  },
+  {
+   "fieldname": "enable_animations",
+   "fieldtype": "Check",
+   "label": "Animations",
+   "default": "1",
+   "description": "Always reduced automatically for visitors who prefer reduced motion."
+  },
+  {
+   "fieldname": "custom_css",
+   "fieldtype": "Code",
+   "label": "Global Custom CSS",
+   "options": "CSS",
+   "description": "Applied on top of every theme."
+  }
+ ],
+ "issingle": 1
+}

@@ -1,0 +1,396 @@
+{
+ "doctype": "DocType",
+ "name": "List View Effects Settings",
+ "module": "Fibersoft Users",
+ "custom": 0,
+ "engine": "InnoDB",
+ "owner": "Administrator",
+ "creation": "2026-11-29 12:00:00.000000",
+ "modified": "2026-11-29 16:00:00.000000",
+ "modified_by": "Administrator",
+ "editable_grid": 1,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "actions": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "print": 1,
+   "export": 0,
+   "report": 0,
+   "share": 0
+  }
+ ],
+ "field_order": [
+  "tab_general",
+  "section_main",
+  "enable_effects",
+  "effect_type",
+  "column_break_main",
+  "preview_html",
+  "section_where",
+  "apply_to",
+  "doctypes",
+  "column_break_where",
+  "show_on_list",
+  "show_on_report",
+  "show_on_kanban",
+  "area",
+  "section_who",
+  "audience",
+  "roles",
+  "users",
+  "column_break_who",
+  "allow_user_toggle",
+  "disable_on_mobile",
+  "respect_reduced_motion",
+  "tab_appearance",
+  "section_particles",
+  "particle_count",
+  "min_size",
+  "max_size",
+  "shape",
+  "column_break_particles",
+  "color_palette",
+  "custom_colors",
+  "glow",
+  "glow_size",
+  "max_opacity",
+  "section_motion",
+  "speed",
+  "sway_distance",
+  "column_break_motion",
+  "blink",
+  "travel",
+  "stay_below_dialogs",
+  "tab_timing",
+  "section_timing",
+  "auto_stop_after",
+  "fade_out",
+  "show_once_per_session",
+  "column_break_timing",
+  "pause_when_hidden",
+  "section_schedule",
+  "active_from",
+  "column_break_schedule",
+  "active_until"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_general",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "section_main",
+   "fieldtype": "Section Break",
+   "label": "Effect"
+  },
+  {
+   "fieldname": "enable_effects",
+   "fieldtype": "Check",
+   "label": "Enable List View Effects",
+   "default": "0",
+   "description": "Master switch. Changes reach open browsers within a few seconds, no reload needed."
+  },
+  {
+   "fieldname": "effect_type",
+   "fieldtype": "Select",
+   "label": "Effect",
+   "options": "Rising Stars\nFalling Snow\nConfetti\nBubbles\nFireflies\nTwinkling Stars",
+   "default": "Rising Stars",
+   "description": "<b>Rising Stars</b> is your original Sales Order script: glowing dots rising with a gentle sway and blink."
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "preview_html",
+   "fieldtype": "HTML",
+   "label": "Preview"
+  },
+  {
+   "fieldname": "section_where",
+   "fieldtype": "Section Break",
+   "label": "Where"
+  },
+  {
+   "fieldname": "apply_to",
+   "fieldtype": "Select",
+   "label": "Apply To",
+   "options": "All DocTypes\nSelected DocTypes Only\nAll Except Selected",
+   "default": "All DocTypes"
+  },
+  {
+   "fieldname": "doctypes",
+   "fieldtype": "Table MultiSelect",
+   "label": "DocTypes",
+   "options": "List View Effect DocType",
+   "depends_on": "eval:doc.apply_to!='All DocTypes'"
+  },
+  {
+   "fieldname": "column_break_where",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "show_on_list",
+   "fieldtype": "Check",
+   "label": "List View",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_on_report",
+   "fieldtype": "Check",
+   "label": "Report View",
+   "default": "0"
+  },
+  {
+   "fieldname": "show_on_kanban",
+   "fieldtype": "Check",
+   "label": "Kanban View",
+   "default": "0"
+  },
+  {
+   "fieldname": "area",
+   "fieldtype": "Select",
+   "label": "Area",
+   "options": "Full Screen\nList Area Only",
+   "default": "Full Screen"
+  },
+  {
+   "fieldname": "section_who",
+   "fieldtype": "Section Break",
+   "label": "Who Sees It"
+  },
+  {
+   "fieldname": "audience",
+   "fieldtype": "Select",
+   "label": "Show To",
+   "options": "All Desk Users\nSelected Roles\nSelected Users\nSelected Roles or Users",
+   "default": "All Desk Users"
+  },
+  {
+   "fieldname": "roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Roles",
+   "options": "Fibersoft Users Role",
+   "depends_on": "eval:['Selected Roles','Selected Roles or Users'].includes(doc.audience)"
+  },
+  {
+   "fieldname": "users",
+   "fieldtype": "Table MultiSelect",
+   "label": "Users",
+   "options": "Fibersoft Users Member",
+   "depends_on": "eval:['Selected Users','Selected Roles or Users'].includes(doc.audience)"
+  },
+  {
+   "fieldname": "column_break_who",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allow_user_toggle",
+   "fieldtype": "Check",
+   "label": "Let Each User Switch It Off",
+   "default": "1",
+   "description": "Adds a small sparkle button on the list view. The choice is remembered on that browser."
+  },
+  {
+   "fieldname": "disable_on_mobile",
+   "fieldtype": "Check",
+   "label": "Turn Off on Phones",
+   "default": "1"
+  },
+  {
+   "fieldname": "respect_reduced_motion",
+   "fieldtype": "Check",
+   "label": "Respect 'Reduce Motion' Setting",
+   "default": "1",
+   "description": "Users who asked their device for less animation will not see effects."
+  },
+  {
+   "fieldname": "tab_appearance",
+   "fieldtype": "Tab Break",
+   "label": "Appearance"
+  },
+  {
+   "fieldname": "section_particles",
+   "fieldtype": "Section Break",
+   "label": "Particles"
+  },
+  {
+   "fieldname": "particle_count",
+   "fieldtype": "Int",
+   "label": "Number of Particles",
+   "default": "25",
+   "description": "1 to 150"
+  },
+  {
+   "fieldname": "min_size",
+   "fieldtype": "Int",
+   "label": "Smallest Size (px)",
+   "default": "5"
+  },
+  {
+   "fieldname": "max_size",
+   "fieldtype": "Int",
+   "label": "Largest Size (px)",
+   "default": "15"
+  },
+  {
+   "fieldname": "shape",
+   "fieldtype": "Select",
+   "label": "Shape",
+   "options": "Circle\nStar\nSparkle\nSquare\nHeart\nMixed",
+   "default": "Circle"
+  },
+  {
+   "fieldname": "column_break_particles",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "color_palette",
+   "fieldtype": "Select",
+   "label": "Colours",
+   "options": "Festive (Original)\nGold & Silver\nPastel\nBrand Blue\nRainbow\nWinter\nGreen & White\nCustom",
+   "default": "Festive (Original)"
+  },
+  {
+   "fieldname": "custom_colors",
+   "fieldtype": "Small Text",
+   "label": "Custom Colours",
+   "depends_on": "eval:doc.color_palette=='Custom'",
+   "description": "Hex colours separated by commas, e.g. #FFD700, #FFFFFF, #2563EB"
+  },
+  {
+   "fieldname": "glow",
+   "fieldtype": "Check",
+   "label": "Glow",
+   "default": "1"
+  },
+  {
+   "fieldname": "glow_size",
+   "fieldtype": "Int",
+   "label": "Glow Size (px)",
+   "default": "8",
+   "depends_on": "glow"
+  },
+  {
+   "fieldname": "max_opacity",
+   "fieldtype": "Percent",
+   "label": "Maximum Opacity",
+   "default": "100"
+  },
+  {
+   "fieldname": "section_motion",
+   "fieldtype": "Section Break",
+   "label": "Motion"
+  },
+  {
+   "fieldname": "speed",
+   "fieldtype": "Select",
+   "label": "Speed",
+   "options": "Slow\nNormal\nFast",
+   "default": "Normal",
+   "description": "Normal = 5 to 11 seconds per journey (same as the original)."
+  },
+  {
+   "fieldname": "sway_distance",
+   "fieldtype": "Int",
+   "label": "Sway (px)",
+   "default": "10"
+  },
+  {
+   "fieldname": "column_break_motion",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "blink",
+   "fieldtype": "Check",
+   "label": "Blink",
+   "default": "1"
+  },
+  {
+   "fieldname": "travel",
+   "fieldtype": "Select",
+   "label": "Travel Distance",
+   "options": "Full Height\nBottom Half\nOriginal (800px)",
+   "default": "Full Height"
+  },
+  {
+   "fieldname": "stay_below_dialogs",
+   "fieldtype": "Check",
+   "label": "Stay Below Dialogs & Navbar",
+   "default": "1",
+   "description": "Off = particles float over everything (original behaviour)."
+  },
+  {
+   "fieldname": "tab_timing",
+   "fieldtype": "Tab Break",
+   "label": "Timing & Schedule"
+  },
+  {
+   "fieldname": "section_timing",
+   "fieldtype": "Section Break",
+   "label": "Timing"
+  },
+  {
+   "fieldname": "auto_stop_after",
+   "fieldtype": "Int",
+   "label": "Stop After (Seconds)",
+   "default": "0",
+   "description": "0 = keep running while the list is open"
+  },
+  {
+   "fieldname": "fade_out",
+   "fieldtype": "Check",
+   "label": "Fade Out Smoothly",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_once_per_session",
+   "fieldtype": "Check",
+   "label": "Show Only Once per DocType per Login Session",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_timing",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pause_when_hidden",
+   "fieldtype": "Check",
+   "label": "Pause When Browser Tab Is Hidden",
+   "default": "1"
+  },
+  {
+   "fieldname": "section_schedule",
+   "fieldtype": "Section Break",
+   "label": "Schedule",
+   "description": "Optional. Use for celebrations, e.g. 14 August, Eid or year-end."
+  },
+  {
+   "fieldname": "active_from",
+   "fieldtype": "Datetime",
+   "label": "Start Showing From"
+  },
+  {
+   "fieldname": "column_break_schedule",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active_until",
+   "fieldtype": "Datetime",
+   "label": "Stop Showing After"
+  }
+ ],
+ "issingle": 1
+}
