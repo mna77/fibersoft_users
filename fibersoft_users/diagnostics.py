@@ -39,15 +39,16 @@ def assets_ready():
 def run_checks():
 	checks = []
 
-	def add(name, ok, detail="", fix=""):
-		checks.append({"check": name, "ok": int(bool(ok)), "detail": detail, "fix": "" if ok else fix})
+	def add(name, ok, detail="", fix="", path=""):
+		# `path` = server location, shown only in the terminal report, never in the browser
+		checks.append({"check": name, "ok": int(bool(ok)), "detail": detail, "fix": "" if ok else fix, "path": path})
 
 	add("App installed on this site", APP in frappe.get_installed_apps(), "",
 	    "bench --site default install-app fibersoft_users")
 
 	link = assets_dir()
-	add("Assets folder /assets/fibersoft_users", os.path.exists(link), link,
-	    "bench build --app fibersoft_users   (then: bench restart)")
+	add("Assets folder /assets/fibersoft_users", os.path.exists(link), "",
+	    "bench build --app fibersoft_users   (then: bench restart)", path=link)
 	for rel in ASSETS:
 		path = os.path.join(link, rel)
 		add(f"File /assets/{APP}/{rel}", os.path.exists(path), "",
@@ -69,7 +70,8 @@ def run_checks():
 	    "bench --site default execute fibersoft_users.install.sync_builtin_themes")
 
 	controller = frappe.get_app_path(APP, "www", "fs_login_preview.py")
-	add("Preview page controller", os.path.exists(controller), controller, "Replace the www folder with the latest version")
+	add("Preview page controller", os.path.exists(controller), "",
+	    "Replace the www folder with the latest version", path=controller)
 
 	try:
 		frappe.db.sql("select count(*) from `tabSessions`")
@@ -91,7 +93,8 @@ def run_checks():
 @frappe.whitelist()
 def health_check():
 	frappe.only_for("System Manager")
-	return run_checks()
+	# strip server paths before sending to the browser
+	return [{k: v for k, v in c.items() if k != "path"} for c in run_checks()]
 
 
 def report():
@@ -102,6 +105,8 @@ def report():
 		line = f"[{mark}] {c['check']}"
 		if c["detail"]:
 			line += f"  ({c['detail']})"
+		if c.get("path"):
+			line += f"  [{c['path']}]"
 		print(line)
 		if c["fix"]:
 			print(f"        fix -> {c['fix']}")
